@@ -15,6 +15,17 @@ Route::get('/', function () {
 // ==========================================
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('dashboard');
+
+    // Route Laporan User
+    Route::resource('reports', \App\Http\Controllers\User\ReportController::class)->names([
+        'index' => 'user.reports.index',
+        'create' => 'user.reports.create',
+        'store' => 'user.reports.store',
+        'show' => 'user.reports.show',
+        'edit' => 'user.reports.edit',
+        'update' => 'user.reports.update',
+        'destroy' => 'user.reports.destroy',
+    ]);
 });
 
 
